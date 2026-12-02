@@ -1,8 +1,6 @@
 return {
 	"Isrothy/neominimap.nvim",
 	init = function()
-		vim.opt.wrap = false -- Recommended
-		vim.opt.sidescrolloff = 36 -- It's recommended to set a large value
 		vim.g.neominimap = {
 			-- Enable the plugin by default
 			auto_enable = true,
