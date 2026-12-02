@@ -6,7 +6,11 @@ return {
 		vim.g.neominimap = {
 			-- Enable the plugin by default
 			auto_enable = true,
-			minimap_width = 14,
+			layout = "float",
+			float = {
+				minimap_width = 14,
+				window_border = "single",
+			},
 
 			fold = {
 				enabled = true,
@@ -48,9 +52,6 @@ return {
 				enabled = true,
 				priority = 200,
 			},
-			-- Border style of the floating window
-			-- Accepts all usual border style options (e.g., "single", "double")
-			window_border = "single",
 		}
 	end,
 }
