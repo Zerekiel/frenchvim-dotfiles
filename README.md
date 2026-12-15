@@ -75,6 +75,7 @@ Git integration directly inside Neovim.
 | File | Description |
 |---|---|
 | `blame.lua` | Displays Git blame information directly inside the editor. |
+| `diffview.lua` | Opens an editable Git diff view (and per-file history) in a dedicated tab. |
 | `git-conflict.lua` | Helps detect and resolve Git merge conflicts directly from Neovim. |
 | `gitsigns.lua` | Displays Git changes in the sign column and provides various Git-related actions. |
 | `lazygit.lua` | Integrates Lazygit into Neovim for a terminal-based Git workflow. |
