@@ -30,6 +30,7 @@ local icons = {
 		write = "󰆓",
 		terminal = "",
 		todo = "☑",
+		jump = "󰓾",
 	},
 }
 

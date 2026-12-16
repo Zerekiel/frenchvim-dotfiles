@@ -23,7 +23,7 @@ opt.swapfile = false
 -- Time in milliseconds to wait for a mapped sequence to complete,
 -- Basically it render my keymaps effective :)
 -- see https://unix.stackexchange.com/q/36882/221410 for more info
-opt.timeoutlen = 500
+opt.timeoutlen = 800
 
 -- General tab settings
 opt.tabstop = 2 -- Number of visual spaces per TAB
@@ -87,7 +87,7 @@ opt.foldcolumn = "1"
 opt.foldlevel = 99
 opt.foldlevelstart = 99
 opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldexpr = "v:lua.require('ufo').foldexpr()"
 opt.foldtext = ""
 
 opt.fillchars:append({

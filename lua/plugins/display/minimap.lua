@@ -1,5 +1,6 @@
 return {
 	"Isrothy/neominimap.nvim",
+	event = "BufReadPost",
 	init = function()
 		vim.g.neominimap = {
 			-- Enable the plugin by default
