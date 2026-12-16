@@ -42,6 +42,7 @@ return {
 			{ "<leader>w", group = icons.whichkey.write .. "  Write" },
 			{ "<leader>l", group = icons.whichkey.lsp .. "  LSP" },
 			{ "<leader>t", group = icons.whichkey.terminal .. " Terminal" },
+			{ "<leader>j", group = icons.whichkey.jump .. "  Jump" },
 		})
 	end,
 }

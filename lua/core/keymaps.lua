@@ -16,12 +16,8 @@ keymap.set("n", "<leader>Q", "<cmd>qa<CR>", { silent = true, desc = "Close Nvim"
 -- supercharge fold command to refresh neominimap and display the fold
 local function fold_and_refresh(cmd)
 	vim.cmd("normal! " .. cmd)
-	vim.cmd("Neominimap BufRefresh")
+	pcall(vim.cmd, "Neominimap BufRefresh")
 end
-
-keymap.set("n", "zc", function()
-	fold_and_refresh("zc")
-end, { desc = "Close fold" })
 
 keymap.set("n", "zc", function()
 	fold_and_refresh("zc")

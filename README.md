@@ -61,10 +61,13 @@ Plugins focused on improving code editing and writing.
 | `autotag.lua` | Automatically closes html tags |
 | `comments.lua` | Makes creating and managing code comments easier. |
 | `conform.lua` | Handles code formatting and integrates external formatters into Neovim. |
+| `flash.lua` | Provides fast cursor navigation and treesitter-aware selection using labeled jumps. |
 | `nvim-cmp.lua` | Provides an advanced completion engine for code, snippets, buffers, paths, and other sources. |
 | `inc-rename.lua` | Allows interactive symbol rename. |
+| `mini-surround.lua` | Adds, changes, and deletes surrounding pairs such as quotes, brackets, and tags. |
 | `todo-comments.lua` | Highlights comments such as `TODO`, `FIXME`, `HACK`, and similar annotations. |
 | `treesitter.lua` | Provides advanced syntax parsing for better highlighting, indentation, code navigation, and other language-aware features. |
+| `ufo.lua` | Improves code folding with better previews and treesitter/indent-based fold providers. |
 
 ---
 
@@ -103,6 +106,7 @@ Configuration and tools related to the **Language Server Protocol**.
 | `mason.lua` | Manages the installation of LSP servers, linters, formatters, and other external development tools. |
 | `nvim-lint.lua` | Integrates external linters to analyze code and report potential issues. |
 | `tiny-inline-diagnostic.lua` | Displays LSP diagnostics directly inline in the code using a compact interface. |
+| `trouble.lua` | Displays a dedicated panel for diagnostics, quickfix, and location lists. |
 
 ---
 

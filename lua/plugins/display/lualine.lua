@@ -101,6 +101,39 @@ return {
 				return "󰁨 " .. table.concat(linters, ", ")
 			end
 
+			-- Compteurs git diff calcules sur tout le repo (et non le fichier courant)
+			local repo_diff = { added = 0, modified = 0, removed = 0 }
+
+			local function refresh_repo_diff()
+				if vim.fn.executable("git") == 0 then
+					return
+				end
+
+				vim.system({ "git", "diff", "--shortstat", "HEAD" }, { cwd = vim.fn.getcwd(), text = true }, function(obj)
+					if obj.code ~= 0 or not obj.stdout then
+						return
+					end
+
+					local insertions = tonumber(obj.stdout:match("(%d+) insertion")) or 0
+					local deletions = tonumber(obj.stdout:match("(%d+) deletion")) or 0
+
+					vim.schedule(function()
+						repo_diff.added = insertions
+						repo_diff.removed = deletions
+					end)
+				end)
+			end
+
+			vim.api.nvim_create_autocmd({ "BufWritePost", "FocusGained", "DirChanged", "VimResume" }, {
+				group = vim.api.nvim_create_augroup("LualineRepoDiff", { clear = true }),
+				callback = refresh_repo_diff,
+			})
+
+			local repo_diff_timer = vim.uv.new_timer()
+			repo_diff_timer:start(2000, 5000, vim.schedule_wrap(refresh_repo_diff))
+
+			refresh_repo_diff()
+
 			-- Client LSP actif
 			local function lsp()
 				local clients = vim.lsp.get_clients({ bufnr = 0 })
@@ -156,16 +189,10 @@ return {
 								removed = " ",
 							},
 							source = function()
-								local status = vim.b.gitsigns_status_dict
-
-								if not status then
-									return nil
-								end
-
 								return {
-									added = status.added,
-									modified = status.changed,
-									removed = status.removed,
+									added = repo_diff.added,
+									modified = repo_diff.modified,
+									removed = repo_diff.removed,
 								}
 							end,
 							padding = { left = 1, right = 1 },

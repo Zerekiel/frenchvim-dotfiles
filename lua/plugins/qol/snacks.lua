@@ -10,8 +10,7 @@ return {
 			configure = true,
 		},
 		notifier = {
-			enabled = true,
-			timeout = 3000,
+			enabled = false,
 		},
 	},
 }
