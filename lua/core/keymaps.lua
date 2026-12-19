@@ -13,6 +13,9 @@ keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" }
 keymap.set("n", "<leader>w", ":w<Enter>", { silent = true, desc = "Quick save" })
 keymap.set("n", "<leader>Q", "<cmd>qa<CR>", { silent = true, desc = "Close Nvim" })
 
+-- Lazy shortcut
+keymap.set("n", "<leader>L", "<cmd>:Lazy<cr>")
+
 -- supercharge fold command to refresh neominimap and display the fold
 local function fold_and_refresh(cmd)
 	vim.cmd("normal! " .. cmd)

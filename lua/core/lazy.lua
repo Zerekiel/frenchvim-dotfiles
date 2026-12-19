@@ -43,5 +43,3 @@ require("lazy").setup({
 	},
 	debug = false,
 })
-
---vim.keymap.set("n", "<leader>l", "<cmd>:Lazy<cr>")
