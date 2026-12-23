@@ -61,7 +61,6 @@ Plugins focused on improving code editing and writing.
 | `autotag.lua` | Automatically closes html tags |
 | `comments.lua` | Makes creating and managing code comments easier. |
 | `conform.lua` | Handles code formatting and integrates external formatters into Neovim. |
-| `flash.lua` | Provides fast cursor navigation and treesitter-aware selection using labeled jumps. |
 | `nvim-cmp.lua` | Provides an advanced completion engine for code, snippets, buffers, paths, and other sources. |
 | `inc-rename.lua` | Allows interactive symbol rename. |
 | `mini-surround.lua` | Adds, changes, and deletes surrounding pairs such as quotes, brackets, and tags. |
